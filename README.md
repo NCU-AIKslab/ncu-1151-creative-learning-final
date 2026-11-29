@@ -22,6 +22,7 @@
 | 文件 | 內容 |
 | --- | --- |
 | [spec/midterm.md](spec/midterm.md) | 期中繳交 |
+| [spec/final.md](spec/final.md) | 期末繳交、報告流程與評分 |
 | [spec/acceptance.md](spec/acceptance.md) | 期末驗收規則與測試集 |
 | [spec/api-contract.md](spec/api-contract.md) | 系統輸入輸出格式 |
 | [spec/ui-requirements.md](spec/ui-requirements.md) | 展示介面規範 |
@@ -32,7 +33,10 @@
 | --- | --- |
 | 10/5 | 專題說明、期中說明 |
 | 11/1（日）23:59 | 期中繳交 |
-| 【待定】 | 期末驗收（公開題、隱藏題、demo） |
+| 12/12（六）23:59 | 第一梯（校長組、家長組）期末繳交 |
+| 12/14 | 第一梯期末報告（公開題、隱藏題、demo） |
+| 12/19（六）23:59 | 第二梯（家教組、助教組）期末繳交 |
+| 12/21 | 第二梯期末報告（公開題、隱藏題、demo） |
 
 ## 開始
 
