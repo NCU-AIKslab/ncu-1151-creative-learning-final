@@ -49,7 +49,10 @@
 1. **Docker 封裝**：`docker compose up` 後 10 分鐘內可用。驗收機已預先安裝 Ollama 與各組指定的模型，不計入時間。
 2. **地端模型路由**：程式中至少一條處理路徑使用 Ollama 地端模型，其餘可使用雲端 API。
    - Ollama 安裝於主機，不放入 Docker。
-   - 模型限 3B 以下（預設 `qwen2.5:3b`），使用的模型需註明於各組 README。
+   - 模型限 3B 以下（預設 `llama3.2:3b`），使用的模型需註明於各組 README。
+   - 不使用中國開發的模型（例如 Qwen、DeepSeek、bge-m3），雲端 API 亦同。可參考：
+     - LLM：`llama3.2:3b`（Meta）、`gemma3:1b`（Google）、`granite3.3:2b`（IBM）
+     - Embedding：`embeddinggemma`（Google）、`snowflake-arctic-embed2`（Snowflake）、`granite-embedding:278m`（IBM）
    - 開發時可全部使用雲端 API，但需保留地端路徑；地端路徑於驗收機上檢查。
 3. **API key**：置於 `.env`，不得 commit。repo 中僅放 `.env.example`。key 若曾 push 至 GitHub，需立即至服務商撤銷。
 4. **資料**：使用 `data/` 與 `tests/` 中助教提供的資料。
@@ -61,10 +64,10 @@
 1. 至 https://ollama.com/download 下載安裝（Windows 請安裝 Windows 版，不要裝在 WSL 內）。
 2. 下載模型：
    ```bash
-   ollama pull qwen2.5:3b      # 約 2 GB
-   ollama pull qwen2.5:1.5b    # 約 1 GB，記憶體 8 GB 以下適用；需同時修改 .env 的 LOCAL_MODEL
+   ollama pull llama3.2:3b     # 約 2 GB
+   ollama pull llama3.2:1b     # 約 1.3 GB，記憶體 8 GB 以下適用；需同時修改 .env 的 LOCAL_MODEL
    ```
-3. 測試：`ollama run qwen2.5:3b "你好"`
+3. 測試：`ollama run llama3.2:3b "你好"`
 
 ### 2. 啟動
 
@@ -107,7 +110,8 @@ cd ui  && pip install -r requirements.txt && streamlit run app.py
 │   ├── <role>.jsonl        # 各角色公開測試題
 │   └── my_tests.jsonl      # 自訂測試案例
 ├── docs/
-│   └── midterm-report.md   # 期中報告範本
+│   ├── midterm-report.md   # 期中報告範本
+│   └── final-report-template.docx  # 期末書面報告範本
 ├── api/
 │   ├── requirements.txt
 │   └── app/
